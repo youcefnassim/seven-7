@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seven Food — Le goût qui te rend accro</title>
+  <meta name="description"
+    content="Seven Food — Fast food premium à Alger. Burgers, Tacos, Tenders, Sandwichs. Commandez maintenant via WhatsApp." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Bebas+Neue&display=swap"
+    rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              black: '#0B0B0B',
+              green: '#A3B18A',
+              'green-dark': '#7a8a65',
+              'green-light': '#c8d5b5',
+              card: '#141414',
+              card2: '#181818',
+              border: '#1f1f1f',
+            }
+          },
+          fontFamily: {
+            sans: ['Outfit', 'sans-serif'],
+            bebas: ['Bebas Neue', 'cursive'],
+          },
+          backgroundImage: {
+            'green-glow': 'radial-gradient(ellipse at center, rgba(163,177,138,0.12) 0%, transparent 70%)',
+          },
+          animation: {
+            'float': 'float 3s ease-in-out infinite',
+            'pulse-slow': 'pulse 4s ease-in-out infinite',
+            'fade-in': 'fadeIn 0.3s ease forwards',
+            'slide-up': 'slideUp 0.35s ease forwards',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            fadeIn: {
+              from: { opacity: '0' },
+              to: { opacity: '1' },
+            },
+            slideUp: {
+              from: { opacity: '0', transform: 'translateY(20px)' },
+              to: { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0B0B0B;
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0B0B0B;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #A3B18A;
+      border-radius: 3px;
+    }
+
+    /* Noise overlay */
+    .noise::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    .hero-bg {
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 40%, rgba(163, 177, 138, 0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 10% 80%, rgba(163, 177, 138, 0.04) 0%, transparent 60%),
+        linear-gradient(160deg, #0d0d0d 0%, #111108 60%, #0B0B0B 100%);
+    }
+
+    .nav-glass {
+      background: rgba(11, 11, 11, 0.65);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ── Menu tab active ── */
+    .tab-btn.active {
+      background-color: #A3B18A;
+      color: #0B0B0B;
+      border-color: #A3B18A;
+    }
+
+    /* ── Menu item card (no image) ── */
+    .menu-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: #141414;
+      border: 1px solid #1f1f1f;
+      border-radius: 16px;
+      padding: 1.1rem 1.25rem;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .menu-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: #A3B18A;
+      transform: scaleY(0);
+      transform-origin: center;
+      transition: transform 0.3s ease;
+      border-radius: 0 2px 2px 0;
+    }
+
+    .menu-card:hover {
+      border-color: rgba(163, 177, 138, 0.35);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(163, 177, 138, 0.06);
+    }
+
+    .menu-card:hover::before {
+      transform: scaleY(1);
+    }
+
+    .menu-card .icon-box {
+      flex-shrink: 0;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(163, 177, 138, 0.08);
+      border: 1px solid rgba(163, 177, 138, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      transition: background 0.25s, transform 0.25s;
+    }
+
+    .menu-card:hover .icon-box {
+      background: rgba(163, 177, 138, 0.14);
+      transform: scale(1.08);
+    }
+
+    /* ── Stat numbers gradient ── */
+    .stat-number {
+      background: linear-gradient(135deg, #A3B18A, #c8d5b5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── WhatsApp pulse ── */
+    .wa-pulse {
+      animation: waPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes waPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45);
+      }
+
+      50% {
+        box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
+      }
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(163, 177, 138, 0.25), transparent);
+    }
+
+    /* Mobile menu */
+    #mobile-menu {
+      transition: max-height 0.35s ease, opacity 0.35s ease;
+    }
+
+    #mobile-menu.closed {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+    }
+
+    #mobile-menu.open {
+      max-height: 400px;
+      opacity: 1;
+    }
+
+    /* ── LIGHTBOX ── */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.96);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+    }
+
+    #lightbox.open {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    #lightbox-img {
+      max-width: min(90vw, 680px);
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 16px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+      animation: slideUp 0.3s ease;
+    }
+
+    .lb-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 50px;
+      height: 50px;
+      background: rgba(163, 177, 138, 0.12);
+      border: 1px solid rgba(163, 177, 138, 0.25);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      color: #fff;
+    }
+
+    .lb-arrow:hover {
+      background: rgba(163, 177, 138, 0.28);
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    #lb-prev {
+      left: 16px;
+    }
+
+    #lb-next {
+      right: 16px;
+    }
+
+    .lb-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .lb-dot.active {
+      background: #A3B18A;
+      transform: scale(1.3);
+    }
+
+    /* Gallery trigger section */
+    .gallery-trigger-card {
+      background: linear-gradient(135deg, #141414 0%, #181208 100%);
+      border: 1px solid rgba(163, 177, 138, 0.18);
+      border-radius: 24px;
+      padding: 3rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .gallery-trigger-card:hover {
+      border-color: rgba(163, 177, 138, 0.4);
+      box-shadow: 0 0 60px rgba(163, 177, 138, 0.06);
+    }
+
+    .gallery-trigger-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(163, 177, 138, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Thumb strip inside gallery section */
+    .thumb-strip {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .thumb-strip img {
+      width: 70px;
+      height: 70px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid transparent;
+      transition: border-color 0.2s, transform 0.2s, filter 0.2s;
+      cursor: pointer;
+      filter: brightness(0.7);
+    }
+
+    .thumb-strip img:hover {
+      border-color: #A3B18A;
+      transform: scale(1.08);
+      filter: brightness(1);
+    }
+  </style>
+</head>
+
+<body class="font-sans text-white bg-brand-black antialiased">
+
+  <!-- ══════════════ LIGHTBOX ══════════════ -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Galerie photos">
+    <!-- Close -->
+    <button id="lb-close"
+      class="absolute top-4 right-4 w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors z-10"
+      aria-label="Fermer">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <!-- Counter -->
+    <div id="lb-counter"
+      class="absolute top-4 left-1/2 -translate-x-1/2 text-white/50 text-sm font-medium tracking-widest"></div>
+
+    <!-- Image -->
+    <div class="relative flex items-center justify-center w-full px-16">
+      <img id="lightbox-img" src="" alt="Galerie Seven Food" />
+    </div>
+
+    <!-- Caption -->
+    <p id="lb-caption" class="mt-4 text-brand-green font-semibold tracking-wider text-sm uppercase"></p>
+
+    <!-- Dots -->
+    <div id="lb-dots" class="flex gap-3 mt-4"></div>
+
+    <!-- Arrows -->
+    <button id="lb-prev" class="lb-arrow" aria-label="Précédent">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+    <button id="lb-next" class="lb-arrow" aria-label="Suivant">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+  </div>
+
+
+  <!-- ══════════════ NAVBAR ══════════════ -->
+  <header id="navbar"
+    class="fixed top-3 left-3 right-3 md:top-5 md:left-1/2 md:right-auto md:-translate-x-1/2 md:w-[95%] max-w-6xl z-50 nav-glass transition-all duration-500 rounded-2xl md:rounded-full">
+    <nav class="px-4 mx-auto sm:px-6">
+      <div class="flex items-center justify-between h-16 md:h-18">
+
+        <!-- Logo -->
+        <a href="#hero" class="flex items-center gap-3 group" id="nav-logo">
+          <img src="img/1.jpg" alt="Seven Food Logo"
+            class="h-9 w-9 md:h-10 md:w-10 rounded-full object-cover ring-2 ring-brand-green/30 group-hover:ring-brand-green transition-all duration-300" />
+          <span class="font-bebas text-xl md:text-2xl tracking-widest mt-1">
+            <span class="text-brand-green">SEVEN</span>
+            <span class="text-white"> FOOD</span>
+          </span>
+        </a>
+
+        <!-- Desktop Links -->
+        <ul class="hidden md:flex items-center gap-8 lg:gap-10">
+          <li><a href="#featured"
+              class="relative py-2 text-white/70 hover:text-white text-[13px] uppercase tracking-widest font-semibold transition-colors group">Vedettes<span
+                class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-px bg-brand-green transition-all duration-300 group-hover:w-full"></span></a>
+          </li>
+          <li><a href="#menu"
+              class="relative py-2 text-white/70 hover:text-white text-[13px] uppercase tracking-widest font-semibold transition-colors group">Menu<span
+                class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-px bg-brand-green transition-all duration-300 group-hover:w-full"></span></a>
+          </li>
+          <li><a href="#gallery"
+              class="relative py-2 text-white/70 hover:text-white text-[13px] uppercase tracking-widest font-semibold transition-colors group">Galerie<span
+                class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-px bg-brand-green transition-all duration-300 group-hover:w-full"></span></a>
+          </li>
+          <li><a href="#about"
+              class="relative py-2 text-white/70 hover:text-white text-[13px] uppercase tracking-widest font-semibold transition-colors group">À
+              Propos<span
+                class="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-px bg-brand-green transition-all duration-300 group-hover:w-full"></span></a>
+          </li>
+        </ul>
+
+        <!-- Right Side / Mobile Menu Toggle -->
+        <div class="flex items-center gap-4">
+          <a href="https://wa.me/213XXXXXXXXX?text=Bonjour%20Seven%20Food%2C%20je%20voudrais%20commander%20!"
+            target="_blank" rel="noopener noreferrer" id="nav-order-btn"
+            class="hidden sm:flex items-center gap-2 bg-brand-green text-brand-black shadow-lg shadow-brand-green/20 font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-full hover:bg-white transition-all duration-300 hover:scale-105 active:scale-95">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+            </svg>
+            Commander
+          </a>
+          <!-- Hamburger -->
+          <button id="menu-toggle" aria-label="Toggle menu"
+            class="md:hidden flex flex-col gap-[5px] p-2 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 transition-colors">
+            <span class="block w-5 h-[2px] bg-white transition-all duration-300" id="bar1"></span>
+            <span class="block w-5 h-[2px] bg-white transition-all duration-300" id="bar2"></span>
+            <span class="block w-3 h-[2px] bg-brand-green transition-all duration-300" id="bar3"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown -->
+      <div id="mobile-menu" class="closed md:hidden border-t border-white/5 pb-5">
+        <ul class="flex flex-col gap-2 pt-4">
+          <li><a href="#featured"
+              class="mobile-link block px-4 py-3 bg-white/5 text-white/80 text-sm font-semibold uppercase tracking-widest hover:text-brand-green hover:bg-white/10 rounded-xl transition-all">Nos
+              Vedettes</a></li>
+          <li><a href="#menu"
+              class="mobile-link block px-4 py-3 bg-white/5 text-white/80 text-sm font-semibold uppercase tracking-widest hover:text-brand-green hover:bg-white/10 rounded-xl transition-all">Menu</a>
+          </li>
+          <li><a href="#gallery"
+              class="mobile-link block px-4 py-3 bg-white/5 text-white/80 text-sm font-semibold uppercase tracking-widest hover:text-brand-green hover:bg-white/10 rounded-xl transition-all">Galerie</a>
+          </li>
+          <li><a href="#about"
+              class="mobile-link block px-4 py-3 bg-white/5 text-white/80 text-sm font-semibold uppercase tracking-widest hover:text-brand-green hover:bg-white/10 rounded-xl transition-all">À
+              Propos</a></li>
+          <li class="pt-3">
+            <a href="https://wa.me/213XXXXXXXXX?text=Bonjour%20Seven%20Food%2C%20je%20voudrais%20commander%20!"
+              target="_blank" rel="noopener noreferrer"
+              class="flex items-center justify-center gap-2 bg-brand-green text-brand-black shadow-lg shadow-brand-green/20 font-bold uppercase tracking-wider py-3.5 rounded-xl hover:bg-white transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+              </svg>
+              Commander maintenant
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+
+  <!-- ══════════════ HERO ══════════════ -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden hero-bg noise">
+    <div
+      class="absolute top-1/3 right-1/4 w-80 h-80 rounded-full bg-brand-green/5 blur-3xl animate-pulse-slow pointer-events-none">
+    </div>
+    <div
+      class="absolute bottom-1/4 left-1/6 w-64 h-64 rounded-full bg-brand-green/4 blur-3xl animate-pulse-slow pointer-events-none"
+      style="animation-delay:2s"></div>
+    <div
+      class="absolute right-6 md:right-12 lg:right-20 top-1/2 -translate-y-1/2 opacity-10 md:opacity-18 lg:opacity-20 pointer-events-none hidden sm:block">
+      <img src="img/1.jpg" alt="" class="w-64 md:w-80 lg:w-96 rounded-3xl animate-float" />
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 lg:py-28">
+      <div class="max-w-2xl">
+        <div
+          class="inline-flex items-center gap-2 bg-brand-green/10 border border-brand-green/25 rounded-full px-4 py-1.5 mb-8">
+          <span class="w-2 h-2 rounded-full bg-brand-green animate-pulse"></span>
+          <span class="text-brand-green text-sm font-semibold tracking-widest uppercase">Fast Food Premium</span>
+        </div>
+
+        <div class="flex items-center gap-4 mb-6">
+          <img src="img/1.jpg" alt="Seven Food"
+            class="w-14 h-14 rounded-2xl object-cover ring-2 ring-brand-green/40 shadow-lg" />
+          <span class="font-bebas text-4xl tracking-widest">
+            <span class="text-brand-green">SEVEN</span>
+            <span class="text-white"> FOOD</span>
+          </span>
+        </div>
+
+        <h1 class="font-bebas text-6xl sm:text-7xl md:text-8xl lg:text-9xl leading-none tracking-wide mb-6">
+          <span class="block text-white">LE GOÛT</span>
+          <span class="block text-brand-green">QUI TE</span>
+          <span class="block text-white">REND ACCRO</span>
+        </h1>
+
+        <p class="text-white/55 text-lg md:text-xl font-light max-w-md mb-10 leading-relaxed">
+          Des saveurs explosives, des ingrédients frais, et une passion pour la street food authentique.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="#menu" id="hero-menu-btn"
+            class="group flex items-center justify-center gap-3 bg-white text-brand-black font-bold px-8 py-4 rounded-full hover:bg-brand-green transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg">
+            <svg class="w-5 h-5 group-hover:rotate-12 transition-transform" fill="none" stroke="currentColor"
+              stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            Voir le menu
+          </a>
+          <a href="https://wa.me/213XXXXXXXXX?text=Bonjour%20Seven%20Food%2C%20je%20voudrais%20commander%20!"
+            target="_blank" rel="noopener noreferrer" id="hero-order-btn"
+            class="flex items-center justify-center gap-3 bg-brand-green text-brand-black font-bold px-8 py-4 rounded-full hover:bg-brand-green-light transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-brand-green/20">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+            </svg>
+            Commander maintenant
+          </a>
+        </div>
+
+        <div class="flex items-center gap-8 mt-12 pt-8 border-t border-white/10">
+          <div>
+            <div class="stat-number font-bebas text-4xl">100%</div>
+            <div class="text-white/35 text-xs uppercase tracking-widest">Frais</div>
+          </div>
+          <div class="w-px h-10 bg-white/10"></div>
+          <div>
+            <div class="stat-number font-bebas text-4xl">7 DAYS</div>
+            <div class="text-white/35 text-xs uppercase tracking-widest">Ouvert</div>
+          </div>
+          <div class="w-px h-10 bg-white/10"></div>
+          <div>
+            <div class="stat-number font-bebas text-4xl">Fast</div>
+            <div class="text-white/35 text-xs uppercase tracking-widest">Livraison</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40 animate-bounce">
+      <span class="text-xs tracking-widest uppercase text-white/50">Scroll</span>
+      <svg class="w-4 h-4 text-brand-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+      </svg>
+    </div>
+  </section>
+
+
+  <!-- ══════════════ FEATURED (no images) ══════════════ -->
+  <section id="featured" class="py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <span class="text-brand-green text-sm font-semibold uppercase tracking-widest">Nos Incontournables</span>
+        <h2 class="font-bebas text-5xl md:text-6xl lg:text-7xl mt-2 mb-3">NOS VEDETTES</h2>
+        <p class="text-white/45 max-w-sm mx-auto text-sm">Les plats qui ont fait notre réputation.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+        <!-- Burger Crispy -->
+        <div
+          class="bg-brand-card border border-brand-border rounded-2xl p-6 flex flex-col gap-4 hover:border-brand-green/40 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-brand-green/8 group relative overflow-hidden">
+          <div
+            class="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-brand-green/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          </div>
+          <div class="flex items-start justify-between">
+            <div
+              class="w-14 h-14 rounded-2xl bg-brand-green/8 border border-brand-green/15 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform duration-300">
+              🍔</div>
+            <span
+              class="bg-brand-green/10 text-brand-green text-xs font-bold px-2.5 py-1 rounded-full border border-brand-green/20">🔥
+              Top</span>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg mb-1">Burger Crispy</h3>
+            <p class="text-white/40 text-sm leading-relaxed">Bun croustillant, poulet grillé, sauce maison</p>
+          </div>
+          <div class="flex items-center justify-between mt-auto pt-2 border-t border-brand-border">
+            <span class="font-bebas text-3xl text-brand-green">300 DA</span>
+            <a href="https://wa.me/213XXXXXXXXX?text=Je%20commande%20un%20Burger%20Crispy%20!" target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-1.5 bg-brand-green/10 hover:bg-brand-green text-brand-green hover:text-brand-black text-xs font-bold px-3 py-2 rounded-full border border-brand-green/20 hover:border-brand-green transition-all duration-300">
+              Commander
+            </a>
+          </div>
+        </div>
+
+        <!-- Tacos Poulet -->
+        <div
+          class="bg-brand-card border border-brand-border rounded-2xl p-6 flex flex-col gap-4 hover:border-yellow-400/30 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-yellow-400/5 group relative overflow-hidden">
+          <div
+            class="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-yellow-400/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          </div>
+          <div class="flex items-start justify-between">
+            <div
+              class="w-14 h-14 rounded-2xl bg-yellow-400/8 border border-yellow-400/15 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform duration-300">
+              🌯</div>
+            <span
+              class="bg-yellow-400/10 text-yellow-400 text-xs font-bold px-2.5 py-1 rounded-full border border-yellow-400/20">⭐
+              Best</span>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg mb-1">Tacos Poulet</h3>
+            <p class="text-white/40 text-sm leading-relaxed">Poulet, fromage fondu, sauce fromagère crémeuse</p>
+          </div>
+          <div class="flex items-center justify-between mt-auto pt-2 border-t border-brand-border">
+            <span class="font-bebas text-3xl text-brand-green">400 DA</span>
+            <a href="https://wa.me/213XXXXXXXXX?text=Je%20commande%20un%20Tacos%20Poulet%20Fromage%20!" target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-1.5 bg-brand-green/10 hover:bg-brand-green text-brand-green hover:text-brand-black text-xs font-bold px-3 py-2 rounded-full border border-brand-green/20 hover:border-brand-green transition-all duration-300">
+              Commander
+            </a>
+          </div>
+        </div>
+
+        <!-- Sandwich Kebda -->
+        <div
+          class="bg-brand-card border border-brand-border rounded-2xl p-6 flex flex-col gap-4 hover:border-red-400/30 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-red-400/5 group relative overflow-hidden">
+          <div
+            class="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-red-400/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          </div>
+          <div class="flex items-start justify-between">
+            <div
+              class="w-14 h-14 rounded-2xl bg-red-400/8 border border-red-400/15 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform duration-300">
+              🥙</div>
+            <span
+              class="bg-red-500/10 text-red-400 text-xs font-bold px-2.5 py-1 rounded-full border border-red-400/20">🌶
+              Spicy</span>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg mb-1">Sandwich Kebda</h3>
+            <p class="text-white/40 text-sm leading-relaxed">Foie grillé épicé, pain maison, harissa</p>
+          </div>
+          <div class="flex items-center justify-between mt-auto pt-2 border-t border-brand-border">
+            <span class="font-bebas text-3xl text-brand-green">300 DA</span>
+            <a href="https://wa.me/213XXXXXXXXX?text=Je%20commande%20un%20Sandwich%20Kebda%20!" target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-1.5 bg-brand-green/10 hover:bg-brand-green text-brand-green hover:text-brand-black text-xs font-bold px-3 py-2 rounded-full border border-brand-green/20 hover:border-brand-green transition-all duration-300">
+              Commander
+            </a>
+          </div>
+        </div>
+
+        <!-- Tenders -->
+        <div
+          class="bg-brand-card border border-brand-border rounded-2xl p-6 flex flex-col gap-4 hover:border-brand-green/40 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-brand-green/8 group relative overflow-hidden">
+          <div
+            class="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-brand-green/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          </div>
+          <div class="flex items-start justify-between">
+            <div
+              class="w-14 h-14 rounded-2xl bg-brand-green/8 border border-brand-green/15 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform duration-300">
+              🍗</div>
+            <span
+              class="bg-brand-green/10 text-brand-green text-xs font-bold px-2.5 py-1 rounded-full border border-brand-green/20">3–9
+              pcs</span>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg mb-1">Tenders</h3>
+            <p class="text-white/40 text-sm leading-relaxed">Filets de poulet croustillants, sauce au choix</p>
+          </div>
+          <div class="flex items-center justify-between mt-auto pt-2 border-t border-brand-border">
+            <span class="font-bebas text-3xl text-brand-green">450 DA</span>
+            <a href="https://wa.me/213XXXXXXXXX?text=Je%20commande%20des%20Tenders%20!" target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-1.5 bg-brand-green/10 hover:bg-brand-green text-brand-green hover:text-brand-black text-xs font-bold px-3 py-2 rounded-full border border-brand-green/20 hover:border-brand-green transition-all duration-300">
+              Commander
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider mx-8 lg:mx-32"></div>
+
+
+  <!-- ══════════════ MENU COMPLET (no images, pure cards) ══════════════ -->
+  <section id="menu" class="py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center mb-12">
+        <span class="text-brand-green text-sm font-semibold uppercase tracking-widest">Notre Carte</span>
+        <h2 class="font-bebas text-5xl md:text-6xl lg:text-7xl mt-2 mb-3">LE MENU COMPLET</h2>
+        <p class="text-white/45 max-w-sm mx-auto text-sm">Explorez toute notre gamme de plats.</p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex flex-wrap justify-center gap-2 mb-10" id="menu-tabs">
+        <button
+          class="tab-btn active font-semibold text-sm px-5 py-2 rounded-full border border-brand-green/30 transition-all duration-200 hover:scale-105"
+          data-tab="sandwichs">🥙 Sandwichs</button>
+        <button
+          class="tab-btn text-white/55 font-semibold text-sm px-5 py-2 rounded-full border border-brand-border hover:border-brand-green/30 transition-all duration-200 hover:scale-105 hover:text-white"
+          data-tab="tacos">🌯 Tacos</button>
+        <button
+          class="tab-btn text-white/55 font-semibold text-sm px-5 py-2 rounded-full border border-brand-border hover:border-brand-green/30 transition-all duration-200 hover:scale-105 hover:text-white"
+          data-tab="burgers">🍔 Burgers</button>
+        <button
+          class="tab-btn text-white/55 font-semibold text-sm px-5 py-2 rounded-full border border-brand-border hover:border-brand-green/30 transition-all duration-200 hover:scale-105 hover:text-white"
+          data-tab="tenders">🍗 Tenders</button>
+        <button
+          class="tab-btn text-white/55 font-semibold text-sm px-5 py-2 rounded-full border border-brand-border hover:border-brand-green/30 transition-all duration-200 hover:scale-105 hover:text-white"
+          data-tab="extras">🍟 Extras</button>
+        <button
+          class="tab-btn text-white/55 font-semibold text-sm px-5 py-2 rounded-full border border-brand-border hover:border-brand-green/30 transition-all duration-200 hover:scale-105 hover:text-white"
+          data-tab="salades">🥗 Salades</button>
+        <button
+          class="tab-btn text-white/55 font-semibold text-sm px-5 py-2 rounded-full border border-brand-border hover:border-brand-green/30 transition-all duration-200 hover:scale-105 hover:text-white"
+          data-tab="drinks">🥤 Boissons</button>
+      </div>
+
+      <!-- Panels -->
+      <div id="menu-panels">
+
+        <!-- SANDWICHS -->
+        <div class="tab-panel" data-panel="sandwichs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="menu-card">
+              <div class="icon-box">🥙</div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-bold text-base">Libanais Spécial</h3>
+                <p class="text-white/40 text-xs mt-0.5">Wrap libanais signature</p>
+              </div>
+              <div class="flex flex-col items-end gap-2 shrink-0">
+                <span class="font-bebas text-xl text-brand-green">150 DA</span>
+                <a href="https://wa.me/213XXXXXXXXX?text=Je%20commande%20un%20Libanais%20Spécial%20!" target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-bold text-brand-black bg-brand-green px-3 py-1 rounded-full hover:bg-brand-green-light transition-colors whitespace-nowrap">
+                  Commander
+                </a>
+              </div>
+            </div>
+            <div class="menu-card">
+              <div class="icon-box">🥩</div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-bold text-base">Sandwich Kebda</h3>
+                <p class="text-white/40 text-xs mt-0.5">Foie épicé, pain croustillant</p>
+              </div>
+              <div class="flex flex-col items-end gap-2 shrink-0">
+                <span class="font-bebas text-xl text-brand-green">300 DA</span>
+                <a href="https://wa.me/213XXXXXXXXX?text=Je%20commande%20un%20Sandwich%20Kebda%20!" target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-bold text-brand-black bg-brand-green px-3 py-1 rounded-full hover:bg-brand-green-light transition-colors whitespace-nowrap">
+                  Commander
+                </a>
+              </div>
+            </div>
+            <div class="menu-card">
+              <div class="icon-box">🍗</div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-bold text-base">Sandwich Poulet</h3>
+                <p class="text-white/40 text-xs mt-0.5">Poulet grillé, légumes frais</p>
+              </div>
+              <div class="flex flex-col items-end gap-2 shrink-0">
+                <span class="font-bebas text-xl text-brand-green">350 DA</span>
+                <a href="https://wa.me/213XXXXXXXXX?text=Je%20commande%20un%20Sandwich%20Poulet%20!" target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-bold text-brand-black bg-brand-green px-3 py-1 rounded-full hover:bg-brand-green-light transition-colors whitespace-nowrap">
+                  Commander
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TACOS -->
+        <div class="tab-panel hidden" data-panel="tacos">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="menu-card">
+              <div class="icon-box">🌯</div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-bold text-base">Tacos Poulet Fromage</h3>
+                <p class="text-white/40 text-xs mt-0.5">Fromage fondu, sauce crémeuse</p>
+              </div>
+              <div class="flex flex-col items-end gap-2 shrink-0">
+                <span class="font-bebas text-xl text-brand-green">400 DA</span>
+                <a href="https://wa.me/213XXXXXXXXX?text=Je%20commande%20un%20Tacos%20Poulet%20!" target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-bold text-brand-black bg-brand-green px-3 py-1 rounded-full hover:bg-brand-green-light transition-colors whitespace-nowrap">
+                  Commander
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BURGERS -->
+        <div class="tab-panel hidden" data-panel="burgers">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="menu-card">
+              <div class="icon-box">🍔</div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-bold text-base">Burger Classique</h3>
+                <p class="text-white/40 text-xs mt-0.5">Steak, salade, sauce maison</p>
+              </div>
+              <div class="flex flex-col items-end gap-2 shrink-0">
+                <span class="font-bebas text-xl text-brand-green">200 DA</span>
+                <a href="https://wa.me/213XXXXXXXXX?text=Je%20commande%20un%20Burger%20Classique%20!" target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-bold text-brand-black bg-brand-green px-3 py-1 rounded-full hover:bg-brand-green-light transition-colors whitespace-nowrap">
+                  Commander
+                </a>
+              </div>
+            </div>
+            <div class="menu-card">
+              <div class="icon-box">🔥</div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-bold text-base">Burger Crispy</h3>
+                <p class="text-white/40 text-xs mt-0.5">Poulet croustillant, cheddar</p>
+              </div>
+              <div class="flex flex-col items-end gap-2 shrink-0">
+                <span class="font-bebas text-xl text-brand-green">300 DA</span>
+                <a href="https://wa.me/213XXXXXXXXX?text=Je%20commande%20un%20Burger%20Crispy%20!" target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-bold text-brand-black bg-brand-green px-3 py-1 rounded-full hover:bg-brand-green-light transition-colors whitespace-nowrap">
+                  Commander
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TENDERS -->
+        <div class="tab-panel hidden" data-panel="tenders">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="menu-card">
+              <div class="icon-box">🍗</div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-bold text-base">Tenders — 3 pièces</h3>
+                <p class="text-white/40 text-xs mt-0.5">Sauce au choix</p>
+              </div>
+              <div class="flex flex-col items-end gap-2 shrink-0">
+                <span class="font-bebas text-xl text-brand-green">450 DA</span>
+                <a href="https://wa.me/213XXXXXXXXX?text=Je%20commande%203%20Tenders%20!" target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-bold text-brand-black bg-brand-green px-3 py-1 rounded-full hover:bg-brand-green-light transition-colors whitespace-nowrap">
+                  Commander
+                </a>
+              </div>
+            </div>
+            <div class="menu-card">
+              <div class="icon-box">🍗</div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-bold text-base">Tenders — 5 pièces</h3>
+                <p class="text-white/40 text-xs mt-0.5">Sauce au choix</p>
+              </div>
+              <div class="flex flex-col items-end gap-2 shrink-0">
+                <span class="font-bebas text-xl text-brand-green">650 DA</span>
+                <a href="https://wa.me/213XXXXXXXXX?text=Je%20commande%205%20Tenders%20!" target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-bold text-brand-black bg-brand-green px-3 py-1 rounded-full hover:bg-brand-green-light transition-colors whitespace-nowrap">
+                  Commander
+                </a>
+              </div>
+            </div>
+            <div class="menu-card">
+              <div class="icon-box">🎉</div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-bold text-base">Tenders — 9 pièces</h3>
+                <p class="text-white/40 text-xs mt-0.5">Party pack — idéal en groupe</p>
+              </div>
+              <div class="flex flex-col items-end gap-2 shrink-0">
+                <span class="font-bebas text-xl text-brand-green">900 DA</span>
+                <a href="https://wa.me/213XXXXXXXXX?text=Je%20commande%209%20Tenders%20!" target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-bold text-brand-black bg-brand-green px-3 py-1 rounded-full hover:bg-brand-green-light transition-colors whitespace-nowrap">
+                  Commander
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EXTRAS -->
+        <div class="tab-panel hidden" data-panel="extras">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="menu-card">
+              <div class="icon-box">🍟</div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-bold text-base">Street Fries</h3>
+                <p class="text-white/40 text-xs mt-0.5">Frites croustillantes</p>
+              </div>
+              <div class="flex flex-col items-end gap-2 shrink-0">
+                <span class="font-bebas text-xl text-brand-green">180 DA</span>
+                <a href="https://wa.me/213XXXXXXXXX?text=Je%20commande%20des%20Street%20Fries%20!" target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-bold text-brand-black bg-brand-green px-3 py-1 rounded-full hover:bg-brand-green-light transition-colors whitespace-nowrap">
+                  Commander
+                </a>
+              </div>
+            </div>
+            <div class="menu-card">
+              <div class="icon-box">📦</div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-bold text-base">Box Crispy</h3>
+                <p class="text-white/40 text-xs mt-0.5">Combo complet crispy</p>
+              </div>
+              <div class="flex flex-col items-end gap-2 shrink-0">
+                <span class="font-bebas text-xl text-brand-green">480 DA</span>
+                <a href="https://wa.me/213XXXXXXXXX?text=Je%20commande%20une%20Box%20Crispy%20!" target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-bold text-brand-black bg-brand-green px-3 py-1 rounded-full hover:bg-brand-green-light transition-colors whitespace-nowrap">
+                  Commander
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SALADES -->
+        <div class="tab-panel hidden" data-panel="salades">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="menu-card">
+              <div class="icon-box">🥗</div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-bold text-base">Salade Cezar</h3>
+                <p class="text-white/40 text-xs mt-0.5">Laitue, parmesan, croutons, sauce cézar</p>
+              </div>
+              <div class="flex flex-col items-end gap-2 shrink-0">
+                <span class="font-bebas text-xl text-brand-green">600 DA</span>
+                <a href="https://wa.me/213XXXXXXXXX?text=Je%20commande%20une%20Salade%20Cezar%20!" target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-bold text-brand-black bg-brand-green px-3 py-1 rounded-full hover:bg-brand-green-light transition-colors whitespace-nowrap">
+                  Commander
+                </a>
+              </div>
+            </div>
+            <div class="menu-card">
+              <div class="icon-box">🥗</div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-bold text-base">Salade Cezar Mini</h3>
+                <p class="text-white/40 text-xs mt-0.5">Portion mini de la salade cézar</p>
+              </div>
+              <div class="flex flex-col items-end gap-2 shrink-0">
+                <span class="font-bebas text-xl text-brand-green">400 DA</span>
+                <a href="https://wa.me/213XXXXXXXXX?text=Je%20commande%20une%20Salade%20Cezar%20Mini%20!"
+                  target="_blank" rel="noopener noreferrer"
+                  class="text-xs font-bold text-brand-black bg-brand-green px-3 py-1 rounded-full hover:bg-brand-green-light transition-colors whitespace-nowrap">
+                  Commander
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DRINKS -->
+        <div class="tab-panel hidden" data-panel="drinks">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="menu-card">
+              <div class="icon-box">🥤</div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-bold text-base">Canette</h3>
+                <p class="text-white/40 text-xs mt-0.5">Boisson gazeuse</p>
+              </div>
+              <div class="flex flex-col items-end gap-2 shrink-0">
+                <span class="font-bebas text-xl text-brand-green">100 DA</span>
+                <a href="https://wa.me/213XXXXXXXXX?text=Je%20commande%20une%20Canette%20!" target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-bold text-brand-black bg-brand-green px-3 py-1 rounded-full hover:bg-brand-green-light transition-colors whitespace-nowrap">
+                  Commander
+                </a>
+              </div>
+            </div>
+            <div class="menu-card">
+              <div class="icon-box">🧃</div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-bold text-base">Jus</h3>
+                <p class="text-white/40 text-xs mt-0.5">Jus de fruits naturel</p>
+              </div>
+              <div class="flex flex-col items-end gap-2 shrink-0">
+                <span class="font-bebas text-xl text-brand-green">80 DA</span>
+                <a href="https://wa.me/213XXXXXXXXX?text=Je%20commande%20un%20Jus%20!" target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-bold text-brand-black bg-brand-green px-3 py-1 rounded-full hover:bg-brand-green-light transition-colors whitespace-nowrap">
+                  Commander
+                </a>
+              </div>
+            </div>
+            <div class="menu-card">
+              <div class="icon-box">💧</div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-bold text-base">Boisson 1L</h3>
+                <p class="text-white/40 text-xs mt-0.5">Grande bouteille</p>
+              </div>
+              <div class="flex flex-col items-end gap-2 shrink-0">
+                <span class="font-bebas text-xl text-brand-green">150 DA</span>
+                <a href="https://wa.me/213XXXXXXXXX?text=Je%20commande%20une%20boisson%201L%20!" target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-bold text-brand-black bg-brand-green px-3 py-1 rounded-full hover:bg-brand-green-light transition-colors whitespace-nowrap">
+                  Commander
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider mx-8 lg:mx-32"></div>
+
+
+  <!-- ══════════════ GALLERY (single button → lightbox) ══════════════ -->
+  <section id="gallery" class="py-24">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="text-brand-green text-sm font-semibold uppercase tracking-widest">Notre Univers</span>
+        <h2 class="font-bebas text-5xl md:text-6xl lg:text-7xl mt-2 mb-3">GALERIE</h2>
+        <p class="text-white/45 max-w-sm mx-auto text-sm">Toutes nos photos réunies en un seul endroit.</p>
+      </div>
+
+      <!-- Trigger card -->
+      <div class="gallery-trigger-card" onclick="openLightbox(0)" id="gallery-card">
+        <!-- Background blur thumbs -->
+        <div class="thumb-strip mb-6">
+          <img src="img/1.jpg" alt="Photo 1" onclick="event.stopPropagation(); openLightbox(0)" />
+          <img src="img/2.jpg" alt="Photo 2" onclick="event.stopPropagation(); openLightbox(1)" />
+          <img src="img/3.jpg" alt="Photo 3" onclick="event.stopPropagation(); openLightbox(2)" />
+          <img src="img/4.jpg" alt="Photo 4" onclick="event.stopPropagation(); openLightbox(3)" />
+          <img src="img/5.jpg" alt="Photo 5" onclick="event.stopPropagation(); openLightbox(4)" />
+          <img src="img/6.jpg" alt="Photo 6" onclick="event.stopPropagation(); openLightbox(5)" />
+          <img src="img/7.jpg" alt="Photo 7" onclick="event.stopPropagation(); openLightbox(6)" />
+        </div>
+
+        <button id="open-gallery-btn"
+          class="inline-flex items-center gap-3 bg-brand-green text-brand-black font-bold text-base px-8 py-4 rounded-full hover:bg-brand-green-light transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-brand-green/20">
+          <!-- Grid icon -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+          </svg>
+          Voir toute la galerie — 7 photos
+        </button>
+        <p class="text-white/30 text-xs mt-3">Cliquez sur une miniature ou le bouton pour parcourir</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider mx-8 lg:mx-32"></div>
+
+
+  <!-- ══════════════ QR CODE ══════════════ -->
+  <section id="qr" class="py-24 relative overflow-hidden">
+    <div class="absolute inset-0 bg-green-glow pointer-events-none"></div>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <span class="text-brand-green text-sm font-semibold uppercase tracking-widest">Mobile Friendly</span>
+      <h2 class="font-bebas text-5xl md:text-6xl lg:text-7xl mt-2 mb-4">SCAN &amp; EAT</h2>
+      <p class="text-white/45 max-w-sm mx-auto mb-12 text-sm">Scanne pour voir le menu complet ou commander sur
+        WhatsApp.</p>
+      <div class="inline-block relative">
+        <div
+          class="bg-brand-card border border-brand-green/20 rounded-3xl p-8 md:p-12 shadow-2xl shadow-brand-green/10">
+          <div class="w-52 h-52 md:w-64 md:h-64 mx-auto bg-white rounded-2xl p-4 flex items-center justify-center">
+            <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="10" width="60" height="60" rx="4" fill="none" stroke="#0B0B0B" stroke-width="8" />
+              <rect x="22" y="22" width="36" height="36" rx="2" fill="#0B0B0B" />
+              <rect x="130" y="10" width="60" height="60" rx="4" fill="none" stroke="#0B0B0B" stroke-width="8" />
+              <rect x="142" y="22" width="36" height="36" rx="2" fill="#0B0B0B" />
+              <rect x="10" y="130" width="60" height="60" rx="4" fill="none" stroke="#0B0B0B" stroke-width="8" />
+              <rect x="22" y="142" width="36" height="36" rx="2" fill="#0B0B0B" />
+              <rect x="90" y="10" width="10" height="10" fill="#0B0B0B" />
+              <rect x="105" y="10" width="10" height="10" fill="#0B0B0B" />
+              <rect x="120" y="10" width="10" height="10" fill="#0B0B0B" />
+              <rect x="90" y="25" width="10" height="10" fill="#0B0B0B" />
+              <rect x="120" y="25" width="10" height="10" fill="#0B0B0B" />
+              <rect x="90" y="40" width="10" height="10" fill="#0B0B0B" />
+              <rect x="105" y="40" width="10" height="10" fill="#0B0B0B" />
+              <rect x="120" y="40" width="10" height="10" fill="#0B0B0B" />
+              <rect x="10" y="90" width="10" height="10" fill="#0B0B0B" />
+              <rect x="25" y="90" width="10" height="10" fill="#0B0B0B" />
+              <rect x="40" y="90" width="10" height="10" fill="#0B0B0B" />
+              <rect x="55" y="90" width="10" height="10" fill="#0B0B0B" />
+              <rect x="70" y="90" width="10" height="10" fill="#0B0B0B" />
+              <rect x="105" y="90" width="10" height="10" fill="#0B0B0B" />
+              <rect x="120" y="90" width="10" height="10" fill="#0B0B0B" />
+              <rect x="135" y="90" width="10" height="10" fill="#0B0B0B" />
+              <rect x="150" y="90" width="10" height="10" fill="#0B0B0B" />
+              <rect x="165" y="90" width="10" height="10" fill="#0B0B0B" />
+              <rect x="180" y="90" width="10" height="10" fill="#0B0B0B" />
+              <rect x="10" y="105" width="10" height="10" fill="#0B0B0B" />
+              <rect x="40" y="105" width="10" height="10" fill="#0B0B0B" />
+              <rect x="70" y="105" width="10" height="10" fill="#0B0B0B" />
+              <rect x="90" y="105" width="10" height="10" fill="#0B0B0B" />
+              <rect x="120" y="105" width="10" height="10" fill="#0B0B0B" />
+              <rect x="150" y="105" width="10" height="10" fill="#0B0B0B" />
+              <rect x="180" y="105" width="10" height="10" fill="#0B0B0B" />
+              <rect x="130" y="130" width="10" height="10" fill="#0B0B0B" />
+              <rect x="145" y="130" width="10" height="10" fill="#0B0B0B" />
+              <rect x="160" y="130" width="10" height="10" fill="#0B0B0B" />
+              <rect x="175" y="130" width="10" height="10" fill="#0B0B0B" />
+              <rect x="130" y="145" width="10" height="10" fill="#0B0B0B" />
+              <rect x="160" y="145" width="10" height="10" fill="#0B0B0B" />
+              <rect x="130" y="160" width="10" height="10" fill="#0B0B0B" />
+              <rect x="145" y="160" width="10" height="10" fill="#0B0B0B" />
+              <rect x="160" y="160" width="10" height="10" fill="#0B0B0B" />
+              <rect x="175" y="160" width="10" height="10" fill="#0B0B0B" />
+              <rect x="88" y="88" width="24" height="24" rx="4" fill="#A3B18A" />
+              <text x="100" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="white">7</text>
+            </svg>
+          </div>
+          <p class="mt-6 font-bebas text-2xl text-brand-green tracking-widest">SCANNE POUR COMMANDER</p>
+          <p class="text-white/35 text-sm mt-1">sevenfood.dz</p>
+        </div>
+        <div class="absolute -inset-4 rounded-full border border-brand-green/8 animate-pulse-slow pointer-events-none">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider mx-8 lg:mx-32"></div>
+
+
+  <!-- ══════════════ ABOUT ══════════════ -->
+  <section id="about" class="py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div class="relative">
+          <div class="aspect-square rounded-3xl overflow-hidden">
+            <img src="img/1.jpg" alt="Seven Food Brand" class="w-full h-full object-cover" />
+          </div>
+          <div
+            class="absolute -bottom-6 -right-6 bg-brand-card border border-brand-green/20 rounded-2xl p-6 shadow-2xl">
+            <div class="stat-number font-bebas text-5xl">7</div>
+            <div class="text-white/45 text-sm uppercase tracking-widest font-medium">Jours / semaine</div>
+          </div>
+          <div class="absolute -top-4 -left-4 w-24 h-24 rounded-2xl border-2 border-brand-green/15 pointer-events-none">
+          </div>
+        </div>
+        <div>
+          <span class="text-brand-green text-sm font-semibold uppercase tracking-widest">Notre Histoire</span>
+          <h2 class="font-bebas text-5xl md:text-6xl mt-2 mb-6 leading-tight">
+            À PROPOS DE<br />
+            <span class="text-brand-green">SEVEN FOOD</span>
+          </h2>
+          <p class="text-white/55 text-lg leading-relaxed mb-8">
+            Seven Food est né d'une passion pour la street food authentique et de qualité. Nous préparons chaque plat
+            avec des ingrédients frais et une sauce maison unique.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div
+              class="bg-brand-card border border-brand-border rounded-2xl p-5 hover:border-brand-green/30 transition-colors">
+              <div class="w-10 h-10 rounded-xl bg-brand-green/10 flex items-center justify-center mb-3">
+                <svg class="w-5 h-5 text-brand-green" fill="none" stroke="currentColor" stroke-width="2"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div class="text-xs text-white/35 uppercase tracking-widest mb-1">Adresse</div>
+              <div class="font-semibold text-sm">Alger, Algérie</div>
+            </div>
+            <div
+              class="bg-brand-card border border-brand-border rounded-2xl p-5 hover:border-brand-green/30 transition-colors">
+              <div class="w-10 h-10 rounded-xl bg-brand-green/10 flex items-center justify-center mb-3">
+                <svg class="w-5 h-5 text-brand-green" fill="none" stroke="currentColor" stroke-width="2"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+              </div>
+              <div class="text-xs text-white/35 uppercase tracking-widest mb-1">Téléphone</div>
+              <div class="font-semibold text-sm">+213 XX XX XX XX</div>
+            </div>
+            <div
+              class="bg-brand-card border border-brand-border rounded-2xl p-5 hover:border-brand-green/30 transition-colors">
+              <div class="w-10 h-10 rounded-xl bg-brand-green/10 flex items-center justify-center mb-3">
+                <svg class="w-5 h-5 text-brand-green" fill="none" stroke="currentColor" stroke-width="2"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div class="text-xs text-white/35 uppercase tracking-widest mb-1">Horaires</div>
+              <div class="font-semibold text-sm">10h — 23h<br /><span class="text-brand-green">7j/7</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider mx-8 lg:mx-32"></div>
+
+
+  <!-- ══════════════ CTA COMMANDER ══════════════ -->
+  <section id="contact" class="py-32 relative overflow-hidden">
+    <div class="absolute inset-0 bg-green-glow pointer-events-none"></div>
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-green/25 to-transparent">
+    </div>
+    <div
+      class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-green/25 to-transparent">
+    </div>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <span class="text-brand-green text-sm font-semibold uppercase tracking-widest">Prêt à commander ?</span>
+      <h2 class="font-bebas text-6xl md:text-7xl lg:text-8xl mt-3 mb-6 leading-none">
+        COMMANDEZ<br /><span class="text-brand-green">MAINTENANT</span>
+      </h2>
+      <p class="text-white/45 text-lg max-w-md mx-auto mb-12">
+        Passez votre commande en un clic sur WhatsApp. Livraison rapide, saveurs garanties.
+      </p>
+      <a href="https://wa.me/213XXXXXXXXX?text=Bonjour%20Seven%20Food%2C%20je%20voudrais%20commander%20!"
+        target="_blank" rel="noopener noreferrer" id="main-order-btn"
+        class="wa-pulse inline-flex items-center gap-4 bg-[#25D366] text-white font-bold text-xl px-10 py-5 rounded-full hover:bg-[#1ebe5d] transition-all duration-300 hover:scale-105 active:scale-95 shadow-2xl shadow-[#25D366]/25">
+        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+        </svg>
+        Commander sur WhatsApp
+      </a>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-6 mt-10 text-white/35 text-sm">
+        <span class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-green" fill="currentColor"
+            viewBox="0 0 20 20">
+            <path fill-rule="evenodd"
+              d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+              clip-rule="evenodd" />
+          </svg>Réponse rapide</span>
+        <span class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-green" fill="currentColor"
+            viewBox="0 0 20 20">
+            <path fill-rule="evenodd"
+              d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+              clip-rule="evenodd" />
+          </svg>Paiement à la livraison</span>
+        <span class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-green" fill="currentColor"
+            viewBox="0 0 20 20">
+            <path fill-rule="evenodd"
+              d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+              clip-rule="evenodd" />
+          </svg>Ouvert 7j/7</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer class="bg-[#080808] border-t border-brand-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-10">
+        <div>
+          <div class="flex items-center gap-3 mb-5">
+            <img src="img/1.jpg" alt="Seven Food"
+              class="w-11 h-11 rounded-xl object-cover ring-1 ring-brand-green/25" />
+            <span class="font-bebas text-2xl tracking-widest">
+              <span class="text-brand-green">SEVEN</span>
+              <span class="text-white"> FOOD</span>
+            </span>
+          </div>
+          <p class="text-white/35 text-sm leading-relaxed max-w-xs">Le goût qui te rend accro. Fast food premium à
+            Maghnia, ouvert 7j/7.</p>
+        </div>
+        <div>
+          <h3 class="font-bold text-xs uppercase tracking-widest text-white/50 mb-5">Navigation</h3>
+          <ul class="space-y-3">
+            <li><a href="#hero" class="text-white/35 hover:text-brand-green transition-colors text-sm">Accueil</a></li>
+            <li><a href="#featured" class="text-white/35 hover:text-brand-green transition-colors text-sm">Nos
+                Vedettes</a></li>
+            <li><a href="#menu" class="text-white/35 hover:text-brand-green transition-colors text-sm">Menu Complet</a>
+            </li>
+            <li><a href="#gallery" class="text-white/35 hover:text-brand-green transition-colors text-sm">Galerie</a>
+            </li>
+            <li><a href="#about" class="text-white/35 hover:text-brand-green transition-colors text-sm">À Propos</a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold text-xs uppercase tracking-widest text-white/50 mb-5">Nous suivre</h3>
+          <div class="flex gap-3 mb-5">
+            <a href="https://www.instagram.com/sev.enfood7?igsh=MWN3ZnU4NzV5enFrbw==" target="_blank"
+              rel="noopener noreferrer" aria-label="Instagram"
+              class="w-9 h-9 rounded-xl bg-brand-card border border-brand-border flex items-center justify-center hover:border-[#E1306C]/35 hover:bg-[#E1306C]/8 transition-all group">
+              <svg class="w-4 h-4 text-white/40 group-hover:text-[#E1306C] transition-colors" fill="currentColor"
+                viewBox="0 0 24 24">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+              </svg>
+            </a>
+            <a href="#" aria-label="Facebook"
+              class="w-9 h-9 rounded-xl bg-brand-card border border-brand-border flex items-center justify-center hover:border-brand-green/35 hover:bg-brand-green/8 transition-all group">
+              <svg class="w-4 h-4 text-white/40 group-hover:text-brand-green transition-colors" fill="currentColor"
+                viewBox="0 0 24 24">
+                <path
+                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+              </svg>
+            </a>
+            <a href="https://www.tiktok.com/@sev_enfood7?_r=1&_t=ZS-95g3067nGoH" target="_blank"
+              rel="noopener noreferrer" aria-label="TikTok"
+              class="w-9 h-9 rounded-xl bg-brand-card border border-brand-border flex items-center justify-center hover:border-white/20 hover:bg-white/5 transition-all group">
+              <svg class="w-4 h-4 text-white/40 group-hover:text-white transition-colors" fill="currentColor"
+                viewBox="0 0 24 24">
+                <path
+                  d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+              </svg>
+            </a>
+            <a href="https://wa.me/213XXXXXXXXX" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+              class="w-9 h-9 rounded-xl bg-brand-card border border-brand-border flex items-center justify-center hover:border-[#25D366]/35 hover:bg-[#25D366]/8 transition-all group">
+              <svg class="w-4 h-4 text-white/40 group-hover:text-[#25D366] transition-colors" fill="currentColor"
+                viewBox="0 0 24 24">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+              </svg>
+            </a>
+          </div>
+          <a href="https://wa.me/213XXXXXXXXX?text=Bonjour%20Seven%20Food%20!" target="_blank" rel="noopener noreferrer"
+            class="text-sm text-brand-green hover:text-brand-green-light transition-colors font-semibold">
+            → Contactez-nous sur WhatsApp
+          </a>
+        </div>
+      </div>
+      <div class="pt-8 border-t border-brand-border flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-white/25 text-sm">&copy; 2026 <span class="text-brand-green font-semibold">Seven Food</span>.
+          Tous droits réservés.</p>
+        <p class="text-white/15 text-xs">Le goût qui te rend accro 🍔</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ══════════════ JAVASCRIPT ══════════════ -->
+  <script>
+    // ── Navbar scroll shadow ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.style.boxShadow = window.scrollY > 40
+        ? '0 4px 30px rgba(0,0,0,0.6)' : 'none';
+    });
+
+    // ── Mobile menu ──
+    const toggle = document.getElementById('menu-toggle');
+    const mMenu = document.getElementById('mobile-menu');
+    const b1 = document.getElementById('bar1');
+    const b2 = document.getElementById('bar2');
+    const b3 = document.getElementById('bar3');
+    let mOpen = false;
+
+    toggle.addEventListener('click', () => {
+      mOpen = !mOpen;
+      mMenu.classList.toggle('open', mOpen);
+      mMenu.classList.toggle('closed', !mOpen);
+      b1.style.transform = mOpen ? 'translateY(8px) rotate(45deg)' : '';
+      b2.style.opacity = mOpen ? '0' : '1';
+      b3.style.transform = mOpen ? 'translateY(-8px) rotate(-45deg)' : '';
+      b3.style.width = mOpen ? '24px' : '16px';
+    });
+    document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => {
+      mOpen = false;
+      mMenu.classList.remove('open'); mMenu.classList.add('closed');
+      b1.style.transform = ''; b2.style.opacity = '1'; b3.style.transform = ''; b3.style.width = '16px';
+    }));
+
+    // ── Menu tabs ──
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('active');
+          b.classList.add('text-white/55');
+        });
+        btn.classList.add('active');
+        btn.classList.remove('text-white/55');
+
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-panel').forEach(p => {
+          if (p.dataset.panel === target) {
+            p.classList.remove('hidden');
+            p.style.animation = 'slideUp 0.35s ease forwards';
+          } else {
+            p.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // ── LIGHTBOX ──
+    const photos = [
+      { src: 'img/1.jpg', caption: 'Seven Food — Logo & Identité' },
+      { src: 'img/2.jpg', caption: 'Libanais Spécial · Tacos Poulet Fromage' },
+      { src: 'img/3.jpg', caption: 'Sandwich Kebda · Sandwich Poulet' },
+      { src: 'img/4.jpg', caption: 'Tenders — 3 · 5 · 9 pièces' },
+      { src: 'img/5.jpg', caption: 'Box Crispy · Street Fries' },
+      { src: 'img/6.jpg', caption: 'Boissons — Canette · Jus · 1L' },
+      { src: 'img/7.jpg', caption: 'Burger Classique · Burger Crispy' },
+    ];
+
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbCap = document.getElementById('lb-caption');
+    const lbCount = document.getElementById('lb-counter');
+    const lbDots = document.getElementById('lb-dots');
+    const lbClose = document.getElementById('lb-close');
+    const lbPrev = document.getElementById('lb-prev');
+    const lbNext = document.getElementById('lb-next');
+    let current = 0;
+
+    // Build dots
+    photos.forEach((_, i) => {
+      const d = document.createElement('button');
+      d.className = 'lb-dot' + (i === 0 ? ' active' : '');
+      d.setAttribute('aria-label', `Photo ${i + 1}`);
+      d.addEventListener('click', () => goTo(i));
+      lbDots.appendChild(d);
+    });
+
+    function goTo(idx) {
+      current = (idx + photos.length) % photos.length;
+      lbImg.style.animation = 'none';
+      lbImg.offsetHeight; // reflow
+      lbImg.style.animation = 'slideUp 0.3s ease';
+      lbImg.src = photos[current].src;
+      lbCap.textContent = photos[current].caption;
+      lbCount.textContent = `${current + 1} / ${photos.length}`;
+      lbDots.querySelectorAll('.lb-dot').forEach((d, i) => d.classList.toggle('active', i === current));
+    }
+
+    function openLightbox(idx) {
+      document.body.style.overflow = 'hidden';
+      lb.classList.add('open');
+      goTo(idx);
+    }
+
+    function closeLightbox() {
+      document.body.style.overflow = '';
+      lb.classList.remove('open');
+    }
+
+    lbClose.addEventListener('click', closeLightbox);
+    lbPrev.addEventListener('click', () => goTo(current - 1));
+    lbNext.addEventListener('click', () => goTo(current + 1));
+
+    // Close on backdrop click
+    lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') goTo(current - 1);
+      if (e.key === 'ArrowRight') goTo(current + 1);
+    });
+
+    // Touch swipe on lightbox
+    let touchStartX = 0;
+    lb.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 50) goTo(dx < 0 ? current + 1 : current - 1);
+    });
+
+    // Scroll reveal
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.menu-card, #featured article, #featured > div > div > div').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(18px)';
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      revealObserver.observe(el);
+    });
+  </script>
+
+</body>
+
+</html>
